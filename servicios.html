@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Servicios especializados de lavandería y limpieza para The White Box y LavaMas. Lavado en seco, planchado profesional y tratamientos especiales.">
+    <meta name="keywords" content="servicios lavandería, lavado en seco, planchado, limpieza especializada, The White Box, LavaMas">
+    <meta name="author" content="The White Box & LavaMas">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Servicios - The White Box & LavaMas">
+    <meta property="og:description" content="Servicios especializados de lavandería y limpieza para ambas marcas.">
+    <meta property="og:site_name" content="The White Box & LavaMas">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Servicios - The White Box & LavaMas">
+    <meta property="twitter:description" content="Servicios especializados de lavandería y limpieza para ambas marcas.">
+
+    <title>Servicios - The White Box & LavaMas</title>
+
+    <!-- Tailwind CSS CDN para desarrollo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Tailwind con tokens de diseño -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Colores base
+                        primary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        },
+                        // The White Box (blanco y negro)
+                        whitebox: {
+                            primary: '#000000',
+                            secondary: '#ffffff',
+                            accent: '#f8fafc'
+                        },
+                        // LavaMas (azul y blanco)
+                        lavamas: {
+                            primary: '#1e40af',
+                            secondary: '#ffffff',
+                            accent: '#dbeafe'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '88': '22rem'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Preconnect para optimización de carga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/logos/favicon.ico">
+
+    <!-- Estilos personalizados -->
+    <style>
+        /* Respetar prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Foco visible para accesibilidad */
+        .focus-visible:focus-visible {
+            outline: 2px solid #1e40af;
+            outline-offset: 2px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Estilos para tabs de marcas */
+        .tab-active {
+            position: relative;
+            background-color: #ffffff;
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+            transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+        }
+
+        .tab-inactive {
+            color: #6b7280;
+            transition: color 0.15s ease-in-out;
+        }
+        .tab-inactive:hover {
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+    <!-- Skip to main content para accesibilidad -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Header Component -->
+    <div id="header-container"></div>
+
+    <!-- Contenido principal -->
+    <main id="main-content" role="main" class="pt-16">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-gray-50 to-gray-100 py-16" aria-labelledby="servicios-hero">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 id="servicios-hero" class="text-4xl sm:text-5xl font-heading font-bold text-gray-900 mb-6">
+                        Nuestros <span class="text-blue-600">Servicios</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                        Servicios especializados de lavandería y limpieza para cada marca. Descubre las opciones disponibles y encuentra la solución perfecta para tus necesidades.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs de marcas -->
+        <section class="bg-white border-b border-gray-200" aria-labelledby="tabs-marcas">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex space-x-8 justify-center" role="tablist" aria-label="Selección de marca">
+                    <button
+                        type="button"
+                        class="tab-button py-4 px-6 text-lg font-medium border-b-2 transition-colors focus-visible tab-active"
+                        id="tab-whitebox"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-whitebox"
+                        data-brand="whitebox"
+                    >
+                        The White Box
+                    </button>
+                    <button
+                        type="button"
+                        class="tab-button py-4 px-6 text-lg font-medium border-b-2 transition-colors focus-visible tab-inactive"
+                        id="tab-lavamas"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-lavamas"
+                        data-brand="lavamas"
+                    >
+                        LavaMas
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenido de servicios por marca -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- The White Box Services -->
+                <div id="panel-whitebox" class="brand-panel" role="tabpanel" aria-labelledby="tab-whitebox">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                            The White Box
+                        </h2>
+                        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                            Servicios especializados en el cuidado de prendas delicadas y tratamientos profesionales de limpieza.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow text-center">
+                            <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Lavado en Seco Premium</h3>
+                            <p class="text-gray-600 mb-4">Tratamiento especializado para prendas delicadas, trajes formales y textiles sensibles que requieren cuidado especial.</p>
+                            <ul class="text-sm text-gray-600 space-y-1 mb-6 text-left">
+                                <li>• Prendas de seda y lana</li>
+                                <li>• Trajes y vestidos formales</li>
+                                <li>• Textiles con aplicaciones</li>
+                                <li>• Cuidado anti-arrugas</li>
+                            </ul>
+                            <a href="contacto.html?marca=whitebox&servicio=lavado-seco" class="inline-flex items-center justify-center px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow text-center">
+                            <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7-4h14"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Planchado Profesional</h3>
+                            <p class="text-gray-600 mb-4">Servicio de planchado especializado con técnicas profesionales para obtener acabados impecables en todo tipo de prendas.</p>
+                            <ul class="text-sm text-gray-600 space-y-1 mb-6 text-left">
+                                <li>• Planchado con vapor</li>
+                                <li>• Acabado anti-brillo</li>
+                                <li>• Cuidado de fibras naturales</li>
+                                <li>• Servicio express disponible</li>
+                            </ul>
+                            <a href="contacto.html?marca=whitebox&servicio=planchado" class="inline-flex items-center justify-center px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow text-center">
+                            <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Cuidado Especial</h3>
+                            <p class="text-gray-600 mb-4">Tratamientos especializados para prendas de alta gama, vintage o con necesidades específicas de conservación.</p>
+                            <ul class="text-sm text-gray-600 space-y-1 mb-6 text-left">
+                                <li>• Prendas vintage y antiguas</li>
+                                <li>• Textiles de alta costura</li>
+                                <li>• Restauración de prendas</li>
+                                <li>• Consultoría especializada</li>
+                            </ul>
+                            <a href="contacto.html?marca=whitebox&servicio=cuidado-especial" class="inline-flex items-center justify-center px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                Solicitar cotización
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LavaMas Services -->
+                <div id="panel-lavamas" class="brand-panel hidden" role="tabpanel" aria-labelledby="tab-lavamas">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                            LavaMas
+                        </h2>
+                        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                            Servicios especializados en limpieza profunda y tratamientos intensivos para todo tipo de textiles y superficies.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Lavado en Seco Industrial</h3>
+                            <p class="text-gray-600 mb-4">Tratamiento profesional para grandes volúmenes de prendas con estándares industriales de calidad y eficiencia.</p>
+                            <ul class="text-sm text-gray-600 space-y-1 mb-6 text-left">
+                                <li>• Procesos industriales certificados</li>
+                                <li>• Grandes volúmenes</li>
+                                <li>• Estándares de calidad ISO</li>
+                                <li>• Trazabilidad completa</li>
+                            </ul>
+                            <a href="contacto.html?marca=lavamas&servicio=lavado-seco-industrial" class="inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7-4h14"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Planchado Express</h3>
+                            <p class="text-gray-600 mb-4">Servicio express de planchado para empresas y clientes que requieren entrega inmediata con calidad garantizada.</p>
+                            <ul class="text-sm text-gray-600 space-y-1 mb-6 text-left">
+                                <li>• Entrega en 2 horas</li>
+                                <li>• Servicio 24/7</li>
+                                <li>• Recolección y entrega</li>
+                                <li>• Garantía de satisfacción</li>
+                            </ul>
+                            <a href="contacto.html?marca=lavamas&servicio=planchado-express" class="inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                Solicitar cotización
+                            </a>
+                        </div>
+
+                        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21h6m-6 0v-5m6 5v-5"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">Servicio Integral</h3>
+                            <p class="text-gray-600 mb-4">Solución completa que incluye lavado, secado, planchado y entrega para una experiencia sin complicaciones.</p>
+                            <ul class="text-sm text-gray-600 space-y-1 mb-6 text-left">
+                                <li>• Proceso completo</li>
+                                <li>• Una sola entrega</li>
+                                <li>• Seguimiento en tiempo real</li>
+                                <li>• Atención personalizada</li>
+                            </ul>
+                            <a href="contacto.html?marca=lavamas&servicio=servicio-integral" class="inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                Solicitar cotización
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-16 bg-gray-50" aria-labelledby="faq-section">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 id="faq-section" class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                        Preguntas Frecuentes
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Resolvemos las dudas más comunes sobre nuestros servicios y procesos.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-expanded="false">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-900">¿Cuánto tiempo tardan los servicios?</h3>
+                                <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Los tiempos varían según el servicio: el lavado en seco toma 24-48 horas, el planchado express se entrega en 2 horas,
+                                y los servicios estándar están listos en 24 horas. Para servicios especiales, el tiempo se coordina individualmente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-expanded="false">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-900">¿Ofrecen servicio de recolección y entrega?</h3>
+                                <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Sí, ofrecemos servicio de recolección y entrega a domicilio para mayor comodidad. Este servicio está disponible
+                                en todas nuestras sucursales y se puede coordinar al momento de solicitar la cotización.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-expanded="false">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-900">¿Qué garantías ofrecen en sus servicios?</h3>
+                                <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                Todas nuestras prendas tienen garantía de satisfacción. Si no estás conforme con el resultado,
+                                lo revisamos y corregimos sin costo adicional. Además, manejamos seguros para prendas de valor especial.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                        <button type="button" class="faq-toggle w-full px-6 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-expanded="false">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-900">¿Cómo funciona el proceso de cotización?</h3>
+                                <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="faq-content px-6 pb-4 hidden">
+                            <p class="text-gray-600">
+                                El proceso es simple: completa el formulario de contacto con los detalles de tus necesidades,
+                                y te contactaremos en menos de 2 horas con una cotización personalizada basada en el tipo de prenda,
+                                cantidad y servicio requerido.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-blue-600" aria-labelledby="cta-servicios">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 id="cta-servicios" class="text-3xl font-heading font-bold text-white mb-4">
+                    ¿Necesitas una cotización personalizada?
+                </h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Completa nuestro formulario y recibe una propuesta adaptada a tus necesidades específicas.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contacto.html" class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-blue-600 bg-white hover:bg-gray-50 transition-colors focus-visible">
+                        Solicitar cotización
+                        <svg class="ml-2 -mr-1 w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="tel:+52551234567" class="inline-flex items-center px-8 py-4 border border-blue-300 text-lg font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-colors">
+                        Llamar ahora
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/components.js"></script>
+    <script type="module" src="assets/js/services.js"></script>
+    <script type="module" src="assets/js/deeplinks.js"></script>
+    <script type="module" src="assets/js/cta-links.js"></script>
+    <script type="module" src="assets/js/performance.js"></script>
+</body>
+</html>

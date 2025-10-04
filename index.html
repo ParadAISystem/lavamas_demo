@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The White Box & LavaMas - Servicios profesionales de lavandería y limpieza especializada. Dos marcas, una misma calidad de servicio.">
+    <meta name="keywords" content="lavandería, limpieza, servicios, The White Box, LavaMas">
+    <meta name="author" content="The White Box & LavaMas">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The White Box & LavaMas - Servicios de Lavandería">
+    <meta property="og:description" content="Servicios profesionales de lavandería y limpieza especializada. Dos marcas, una misma calidad de servicio.">
+    <meta property="og:site_name" content="The White Box & LavaMas">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="The White Box & LavaMas - Servicios de Lavandería">
+    <meta property="twitter:description" content="Servicios profesionales de lavandería y limpieza especializada. Dos marcas, una misma calidad de servicio.">
+
+    <title>The White Box & LavaMas - Servicios de Lavandería Profesional</title>
+
+    <!-- Tailwind CSS CDN para desarrollo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Tailwind con tokens de diseño -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Colores base
+                        primary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        },
+                        // The White Box (blanco y negro)
+                        whitebox: {
+                            primary: '#000000',
+                            secondary: '#ffffff',
+                            accent: '#f8fafc'
+                        },
+                        // LavaMas (azul y blanco)
+                        lavamas: {
+                            primary: '#1e40af',
+                            secondary: '#ffffff',
+                            accent: '#dbeafe'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '88': '22rem'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'spotlight': 'spotlight 2s ease-in-out infinite alternate'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        spotlight: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0.3' },
+                            '100%': { transform: 'scale(1.2)', opacity: '0.1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Preconnect para optimización de carga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/logos/favicon.ico">
+
+    <!-- Estilos personalizados -->
+    <style>
+        /* Respetar prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Foco visible para accesibilidad */
+        .focus-visible:focus-visible {
+            outline: 2px solid #1e40af;
+            outline-offset: 2px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+    <!-- Skip to main content para accesibilidad -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Header Component -->
+    <div id="header-container"></div>
+
+    <!-- Contenido principal -->
+    <main id="main-content" role="main" class="pt-16">
+        <!-- Hero Section -->
+        <section class="relative min-h-[60vh] lg:h-[32rem] overflow-hidden" aria-label="Sección principal">
+            <!-- Hero dividido en dos mitades: vertical en móvil, horizontal en escritorio -->
+            <div class="flex flex-col lg:grid lg:grid-cols-2 h-full">
+                <!-- Mitad izquierda - The White Box -->
+                <div class="hero-half flex-1 flex items-center justify-center lg:items-start lg:pt-20 bg-white relative group px-4 py-6 lg:py-0 lg:px-0" data-side="left">
+                    <div class="hero-content text-center z-10 max-w-sm mx-auto lg:mx-0">
+                        <div class="logo-container mb-3 lg:mb-6 transform transition-transform duration-300 group-hover:scale-105">
+                            <img src="assets/img/TWB_2.png" alt="The White Box Logo" class="h-20 w-auto mx-auto lg:h-40">
+                        </div>
+                        <h3 class="text-lg lg:text-2xl font-bold text-gray-900 mb-2">The White Box</h3>
+                        <p class="text-gray-600 text-sm lg:text-lg">Lujo y elegancia para tus prendas especiales</p>
+                    </div>
+                </div>
+
+                <!-- Mitad derecha - LavaMas -->
+                <div class="hero-half flex-1 flex items-center justify-center lg:items-start lg:pt-20 bg-blue-50 relative group px-4 py-6 lg:py-0 lg:px-0" data-side="right">
+                    <div class="hero-content text-center z-10 max-w-sm mx-auto lg:mx-0">
+                        <div class="logo-container mb-3 lg:mb-6 transform transition-transform duration-300 group-hover:scale-105">
+                            <img src="assets/img/LavaMas.png" alt="LavaMas Logo" class="h-20 w-auto mx-auto lg:h-40">
+                        </div>
+                        <h3 class="text-lg lg:text-2xl font-bold text-blue-900 mb-2">LavaMas</h3>
+                        <p class="text-blue-700 text-sm lg:text-lg">Soluciones prácticas y efectivas para el día a día</p>
+                    </div>
+                </div>
+                
+                <!-- CTA de Scroll Animado - visible en móvil y escritorio -->
+                <div class="scroll-cta absolute inset-x-0 bottom-4 lg:bottom-8 flex flex-col items-center z-20" role="button" tabindex="0" aria-label="Descubre más sobre nuestros servicios">
+                    <span class="text-xs lg:text-sm font-medium text-gray-600 mb-2 animate-pulse">Descubre más</span>
+                    <div class="scroll-arrow w-4 h-8 lg:w-6 lg:h-10 border-2 border-gray-600 rounded-full flex justify-center">
+                        <div class="scroll-arrow-dot w-1 h-2 lg:w-1 lg:h-3 bg-gray-600 rounded-full mt-2 animate-bounce"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Razones de valor -->
+        <section class="py-8 lg:py-12 bg-white" aria-labelledby="razones-valor">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 id="razones-valor" class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                        ¿Por qué elegirnos?
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Ofrecemos servicios especializados con la más alta calidad y atención personalizada para cada cliente.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Calidad Garantizada</h3>
+                        <p class="text-gray-600">Procesos certificados y materiales de primera calidad para el cuidado de tus prendas.</p>
+                    </div>
+
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Entrega Rápida</h3>
+                        <p class="text-gray-600">Servicios express disponibles para cuando necesitas tus prendas con urgencia.</p>
+                    </div>
+
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Atención Personalizada</h3>
+                        <p class="text-gray-600">Cada cliente recibe atención individualizada según sus necesidades específicas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios destacados -->
+        <section class="py-16 bg-gray-50" aria-labelledby="servicios-destacados">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 id="servicios-destacados" class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                        Nuestros Servicios
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Servicios especializados para el cuidado profesional de todo tipo de prendas y textiles.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow text-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Lavado en Seco</h3>
+                        <p class="text-gray-600 text-sm">Tratamiento especializado para prendas delicadas y sensibles.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow text-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7-4h14"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Planchado Profesional</h3>
+                        <p class="text-gray-600 text-sm">Acabado impecable para todo tipo de prendas y textiles.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow text-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Cuidado Especial</h3>
+                        <p class="text-gray-600 text-sm">Tratamientos específicos para prendas de alta gama y delicadas.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow text-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21h6m-6 0v-5m6 5v-5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Servicio Express</h3>
+                        <p class="text-gray-600 text-sm">Entregas urgentes para cuando el tiempo es crucial.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mapa compacto -->
+        <section class="py-16 bg-white" aria-labelledby="nuestras-ubicaciones">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 id="nuestras-ubicaciones" class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                        Nuestras Ubicaciones
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Encuentra la sucursal más cercana y obtén direcciones precisas para tu comodidad.
+                    </p>
+                </div>
+
+                <div class="bg-gray-100 rounded-lg h-64 flex items-center justify-center">
+                    <div class="text-center">
+                        <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <p class="text-gray-600 mb-4">Mapa interactivo</p>
+                        <a href="ubicacion.html" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                            Ver todas las ubicaciones
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA final -->
+        <section class="py-16 bg-blue-600" aria-labelledby="cta-final">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 id="cta-final" class="text-3xl font-heading font-bold text-white mb-4">
+                    ¿Listo para comenzar?
+                </h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Obtén una cotización personalizada para tus necesidades de lavandería y limpieza.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contacto.html" class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-blue-600 bg-white hover:bg-gray-50 transition-colors focus-visible">
+                        Realiza tu cotización
+                        <svg class="ml-2 -mr-1 w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="tel:+52551234567" class="inline-flex items-center px-8 py-4 border border-blue-300 text-lg font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-colors">
+                        Llamar ahora
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/hero.js"></script>
+    <script type="module" src="assets/js/components.js"></script>
+    <script type="module" src="assets/js/deeplinks.js"></script>
+    <script type="module" src="assets/js/cta-links.js"></script>
+    <script type="module" src="assets/js/performance.js"></script>
+    <script type="module" src="assets/js/scroll-cta.js"></script>
+</body>
+</html>

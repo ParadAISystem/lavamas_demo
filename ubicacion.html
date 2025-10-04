@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Encuentra nuestras sucursales de The White Box y LavaMas. Filtros por marca, mapas interactivos y direcciones para llegar fácilmente.">
+    <meta name="keywords" content="ubicaciones, sucursales, direcciones, mapa, The White Box, LavaMas, lavandería">
+    <meta name="author" content="The White Box & LavaMas">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ubicaciones - The White Box & LavaMas">
+    <meta property="og:description" content="Encuentra nuestras sucursales y obtén direcciones para llegar fácilmente.">
+    <meta property="og:site_name" content="The White Box & LavaMas">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Ubicaciones - The White Box & LavaMas">
+    <meta property="twitter:description" content="Encuentra nuestras sucursales y obtén direcciones para llegar fácilmente.">
+
+    <title>Ubicaciones - The White Box & LavaMas</title>
+
+    <!-- Tailwind CSS CDN para desarrollo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Tailwind con tokens de diseño -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Colores base
+                        primary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        },
+                        // The White Box (blanco y negro)
+                        whitebox: {
+                            primary: '#000000',
+                            secondary: '#ffffff',
+                            accent: '#f8fafc'
+                        },
+                        // LavaMas (azul y blanco)
+                        lavamas: {
+                            primary: '#1e40af',
+                            secondary: '#ffffff',
+                            accent: '#dbeafe'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '88': '22rem'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Preconnect para optimización de carga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/logos/favicon.ico">
+
+    <!-- Estilos personalizados -->
+    <style>
+        /* Respetar prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Foco visible para accesibilidad */
+        .focus-visible:focus-visible {
+            outline: 2px solid #1e40af;
+            outline-offset: 2px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans flex flex-col min-h-screen">
+    <!-- Skip to main content para accesibilidad -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Header Component -->
+    <div id="header-container"></div>
+
+    <!-- Contenido principal -->
+    <main id="main-content" role="main" class="pt-16 flex-grow">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-gray-50 to-gray-100 py-16" aria-labelledby="ubicacion-hero">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 id="ubicacion-hero" class="text-4xl sm:text-5xl font-heading font-bold text-gray-900 mb-6">
+                        Nuestras <span class="text-blue-600">Ubicaciones</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                        Encuentra la sucursal más cercana de The White Box o LavaMas. Todas nuestras ubicaciones ofrecen el mismo estándar de calidad y servicio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros y búsqueda -->
+        <section class="py-8 bg-white border-b border-gray-200" aria-labelledby="filtros-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <!-- Filtros de marca -->
+                    <div class="flex flex-wrap gap-3" role="group" aria-labelledby="filtros-marca">
+                        <span id="filtros-marca" class="text-sm font-medium text-gray-700 mr-2">Filtrar por marca:</span>
+                        <button
+                            type="button"
+                            class="brand-filter filter-button px-4 py-2 rounded-md text-sm font-medium transition-colors focus-visible bg-blue-600 text-white"
+                            data-brand="all"
+                            aria-pressed="true"
+                        >
+                            Todas las marcas
+                        </button>
+                        <button
+                            type="button"
+                            class="brand-filter filter-button px-4 py-2 rounded-md text-sm font-medium transition-colors focus-visible bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
+                            data-brand="whitebox"
+                            aria-pressed="false"
+                        >
+                            The White Box
+                        </button>
+                        <button
+                            type="button"
+                            class="brand-filter filter-button px-4 py-2 rounded-md text-sm font-medium transition-colors focus-visible bg-white text-gray-700 border border-gray-300 hover:bg-gray-50"
+                            data-brand="lavamas"
+                            aria-pressed="false"
+                        >
+                            LavaMas
+                        </button>
+                    </div>
+
+                    <!-- Búsqueda por código postal -->
+                    <div class="flex items-center gap-3">
+                        <label for="postal-code" class="text-sm font-medium text-gray-700">
+                            Buscar por código postal:
+                        </label>
+                        <input
+                            type="text"
+                            id="postal-code"
+                            class="flex-1 lg:w-48 px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="Ej: 12345"
+                            pattern="[0-9]{5}"
+                            maxlength="5"
+                            aria-describedby="postal-code-help"
+                        >
+                        <button
+                            type="button"
+                            id="search-postal"
+                            class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible"
+                        >
+                            Buscar
+                        </button>
+                    </div>
+                    <div id="postal-code-help" class="sr-only">
+                        Ingresa un código postal de 5 dígitos para encontrar sucursales cercanas
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mapa y sucursales -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Mapa -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-gray-100 rounded-lg h-96 mb-6 overflow-hidden relative">
+                            <!-- Iframe de Google Maps -->
+                            <iframe
+                                id="map-iframe"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3761.3517419406!2d-99.1332!3d19.4326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI1JzU3LjQiTiA5OcKwMDgnMDAuMCJX!5e0!3m2!1ses!2smx!4v1234567890"
+                                width="100%"
+                                height="100%"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                class="absolute inset-0 w-full h-full"
+                                title="Mapa de sucursales The White Box & LavaMas"
+                                aria-label="Mapa interactivo con ubicaciones de sucursales">
+                            </iframe>
+                            
+                            <!-- Controles del mapa -->
+                            <div class="absolute top-4 right-4 bg-white rounded-md shadow-md p-2 flex flex-col gap-2 z-10">
+                                <button id="zoom-in" class="p-2 rounded hover:bg-gray-100 focus-visible" aria-label="Acercar mapa">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                </button>
+                                <button id="zoom-out" class="p-2 rounded hover:bg-gray-100 focus-visible" aria-label="Alejar mapa">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 12H6"></path>
+                                    </svg>
+                                </button>
+                                <button id="reset-map" class="p-2 rounded hover:bg-gray-100 focus-visible" aria-label="Restablecer mapa">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <!-- Mensaje de accesibilidad para mapa -->
+                            <div class="sr-only" id="map-status" role="status" aria-live="polite"></div>
+                        </div>
+                        
+                        <!-- Información de ubicación seleccionada -->
+                        <div id="selected-location-info" class="bg-white border border-gray-200 rounded-lg p-4 hidden">
+                            <h3 class="font-semibold text-gray-900 mb-2">Ubicación seleccionada</h3>
+                            <div id="selected-location-details" class="text-sm text-gray-600"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de sucursales -->
+                    <div class="space-y-4">
+                        <h2 class="text-2xl font-heading font-bold text-gray-900 mb-6">
+                            Sucursales Disponibles
+                        </h2>
+
+                        <!-- Sucursales The White Box -->
+                        <div class="brand-locations" data-brand="whitebox">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                                <div class="w-4 h-4 bg-gray-900 rounded mr-3"></div>
+                                The White Box
+                            </h3>
+
+                            <div class="space-y-3">
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="whitebox-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Centro</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Av. Reforma 123, Col. Centro, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=whitebox&sucursal=centro" class="inline-flex items-center px-3 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Av. Reforma 123, Col. Centro, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="whitebox-2">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Polanco</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Calle Aristóteles 234, Polanco, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=whitebox&sucursal=polanco" class="inline-flex items-center px-3 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Calle Aristóteles 234, Polanco, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="whitebox-3">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Santa Fe</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Av. Santa Fe 345, Santa Fe, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=whitebox&sucursal=santa-fe" class="inline-flex items-center px-3 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Av. Santa Fe 345, Santa Fe, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="whitebox-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Roma</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Calle Orizaba 456, Roma Norte, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=whitebox&sucursal=roma" class="inline-flex items-center px-3 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Calle Orizaba 456, Roma Norte, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="whitebox-5">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Condesa</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Av. Amsterdam 567, Condesa, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=whitebox&sucursal=condesa" class="inline-flex items-center px-3 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Av. Amsterdam 567, Condesa, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sucursales LavaMas -->
+                        <div class="brand-locations" data-brand="lavamas">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                                <div class="w-4 h-4 bg-blue-600 rounded mr-3"></div>
+                                LavaMas
+                            </h3>
+
+                            <div class="space-y-3">
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="lavamas-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Del Valle</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Av. Insurgentes 789, Del Valle, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=lavamas&sucursal=del-valle" class="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Av. Insurgentes 789, Del Valle, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="lavamas-2">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Narvarte</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Calle Luz Saviñón 890, Narvarte, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=lavamas&sucursal=narvarte" class="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Calle Luz Saviñón 890, Narvarte, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="lavamas-3">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Coyoacán</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Av. Universidad 901, Coyoacán, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=lavamas&sucursal=coyoacan" class="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Av. Universidad 901, Coyoacán, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="lavamas-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Tlalpan</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Calzada de Tlalpan 012, Tlalpan, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=lavamas&sucursal=tlalpan" class="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Calzada de Tlalpan 012, Tlalpan, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="location-card bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" data-location="lavamas-5">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-semibold text-gray-900">Sucursal Lindavista</h4>
+                                        <span class="text-sm text-gray-500">CDMX</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm mb-3">
+                                        Av. Insurgentes Norte 123, Lindavista, CDMX
+                                    </p>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <a href="contacto.html?marca=lavamas&sucursal=lindavista" class="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors focus-visible">
+                                            Solicitar cotización
+                                        </a>
+                                        <button type="button" class="get-directions inline-flex items-center px-3 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors focus-visible" data-address="Av. Insurgentes Norte 123, Lindavista, CDMX">
+                                            Cómo llegar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información adicional -->
+        <section class="py-16 bg-gray-50" aria-labelledby="info-adicional">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 id="info-adicional" class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                        Información de Servicio
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Detalles importantes sobre nuestras sucursales y horarios de atención.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Horarios de Atención</h3>
+                        <div class="space-y-2 text-gray-600">
+                            <p><strong>Lunes a Viernes:</strong> 7:00 AM - 8:00 PM</p>
+                            <p><strong>Sábados:</strong> 8:00 AM - 6:00 PM</p>
+                            <p><strong>Domingos:</strong> 9:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Servicios Disponibles</h3>
+                        <div class="space-y-2 text-gray-600">
+                            <p>• Recolección y entrega a domicilio</p>
+                            <p>• Servicio express (2 horas)</p>
+                            <p>• Atención personalizada</p>
+                            <p>• Consultoría especializada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-blue-600" aria-labelledby="cta-ubicacion">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 id="cta-ubicacion" class="text-3xl font-heading font-bold text-white mb-4">
+                    ¿Necesitas nuestros servicios?
+                </h2>
+                <p class="text-xl text-blue-100 mb-8">
+                    Selecciona la sucursal más cercana y obtén una cotización personalizada para tus necesidades.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contacto.html" class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-blue-600 bg-white hover:bg-gray-50 transition-colors focus-visible">
+                        Solicitar cotización
+                        <svg class="ml-2 -mr-1 w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                    <a href="tel:+52551234567" class="inline-flex items-center px-8 py-4 border border-blue-300 text-lg font-medium rounded-md text-white bg-blue-700 hover:bg-blue-800 transition-colors">
+                        Llamar ahora
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/components.js"></script>
+    <script type="module" src="assets/js/maps.js"></script>
+    <script type="module" src="assets/js/deeplinks.js"></script>
+    <script type="module" src="assets/js/cta-links.js"></script>
+    <script type="module" src="assets/js/performance.js"></script>
+</body>
+</html>

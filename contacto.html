@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicita tu cotización personalizada para servicios de lavandería The White Box y LavaMas. Formulario completo con validación accesible.">
+    <meta name="keywords" content="cotización, presupuesto, formulario, contacto, The White Box, LavaMas, lavandería">
+    <meta name="author" content="The White Box & LavaMas">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cotización - The White Box & LavaMas">
+    <meta property="og:description" content="Solicita tu cotización personalizada para servicios de lavandería.">
+    <meta property="og:site_name" content="The White Box & LavaMas">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Cotización - The White Box & LavaMas">
+    <meta property="twitter:description" content="Solicita tu cotización personalizada para servicios de lavandería.">
+
+    <title>Cotización - The White Box & LavaMas</title>
+
+    <!-- Tailwind CSS CDN para desarrollo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Tailwind con tokens de diseño -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Colores base
+                        primary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        },
+                        // The White Box (blanco y negro)
+                        whitebox: {
+                            primary: '#000000',
+                            secondary: '#ffffff',
+                            accent: '#f8fafc'
+                        },
+                        // LavaMas (azul y blanco)
+                        lavamas: {
+                            primary: '#1e40af',
+                            secondary: '#ffffff',
+                            accent: '#dbeafe'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '88': '22rem'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Preconnect para optimización de carga -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/logos/favicon.ico">
+
+    <!-- Estilos personalizados -->
+    <style>
+        /* Respetar prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Foco visible para accesibilidad */
+        .focus-visible:focus-visible {
+            outline: 2px solid #1e40af;
+            outline-offset: 2px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Estilos para validación de formulario */
+        .form-error {
+            border: 1px solid #fca5a5;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        .form-error:focus {
+            border-color: #ef4444;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .error-message {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #dc2626;
+            line-height: 1.25;
+        }
+
+        .success-message {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #059669;
+            line-height: 1.25;
+        }
+
+        /* Honeypot para prevención de spam */
+        .honeypot {
+            display: none !important;
+            opacity: 0 !important;
+            position: absolute !important;
+            left: -9999px !important;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+    <!-- Skip to main content para accesibilidad -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-blue-600 text-white px-4 py-2 rounded-md z-50">
+        Saltar al contenido principal
+    </a>
+
+    <!-- Header Component -->
+    <div id="header-container"></div>
+
+    <!-- Contenido principal -->
+    <main id="main-content" role="main" class="pt-16">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-gray-50 to-gray-100 py-16" aria-labelledby="contacto-hero">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 id="contacto-hero" class="text-4xl sm:text-5xl font-heading font-bold text-gray-900 mb-6">
+                        Contáctanos <span class="text-blue-600">Inmediatamente</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                        Elige la opción más conveniente para ti. Estamos listos para atenderte.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto Directo Principal -->
+        <section class="py-16" aria-labelledby="contacto-directo">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 id="contacto-directo" class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                        Vías de Contacto Principal
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Habla con nosotros directamente a través de estos canales.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Teléfono -->
+                    <div class="contact-card bg-white rounded-xl shadow-lg p-8 text-center h-full flex flex-col">
+                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Teléfono</h3>
+                        <p class="text-gray-600 mb-6 text-lg flex-grow">Llámanos directamente para atención inmediata</p>
+                        <div class="mt-auto">
+                            <a href="tel:+52551234567" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                Llamar ahora
+                            </a>
+                            <div class="mt-4 text-gray-700 font-medium">
+                                +52 55 1234 5678
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="contact-card bg-white rounded-xl shadow-lg p-8 text-center h-full flex flex-col">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">WhatsApp</h3>
+                        <p class="text-gray-600 mb-6 text-lg flex-grow">Escríbenos para respuestas rápidas</p>
+                        <div class="mt-auto">
+                            <a href="https://wa.me/52551234567" class="inline-flex items-center px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516"></path>
+                                </svg>
+                                Escribir ahora
+                            </a>
+                            <div class="mt-4 text-gray-700 font-medium">
+                                +52 55 1234 5678
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ubicación -->
+                    <div class="contact-card bg-white rounded-xl shadow-lg p-8 text-center h-full flex flex-col">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Ubicación</h3>
+                        <p class="text-gray-600 mb-6 text-lg flex-grow">Visita nuestras sucursales</p>
+                        <div class="mt-auto">
+                            <a href="ubicacion.html" class="inline-flex items-center px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Ver sucursales
+                            </a>
+                            <div class="mt-4 text-gray-700 font-medium">
+                                Múltiples ubicaciones
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de cotización -->
+        <section class="py-16 bg-gray-50" aria-labelledby="formulario-cotizacion">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 id="formulario-cotizacion" class="text-3xl font-heading font-bold text-gray-900 mb-4">
+                        O solicita tu cotización detallada
+                    </h2>
+                    <p class="text-lg text-gray-600">
+                        Para servicios específicos o consultas especiales, completa el formulario y te contactaremos a la brevedad.
+                    </p>
+                </div>
+
+                <form
+                    id="cotizacion-form"
+                    class="bg-white shadow-lg rounded-lg p-8"
+                    novalidate
+                    aria-labelledby="formulario-cotizacion"
+                >
+                    <h3 class="sr-only">Formulario de cotización</h3>
+
+                    <!-- Honeypot para prevención de spam -->
+                    <div class="honeypot" aria-hidden="true">
+                        <label for="website">
+                            Sitio web (no completar)
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </label>
+                    </div>
+
+                    <!-- Información personal -->
+                    <fieldset class="mb-8">
+                        <legend class="text-2xl font-heading font-bold text-gray-900 mb-6">
+                            Información Personal
+                        </legend>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Nombre -->
+                            <div>
+                                <label for="nombre" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Nombre completo <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    required
+                                    aria-describedby="nombre-error"
+                                    aria-invalid="false"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="Tu nombre completo"
+                                >
+                                <div id="nombre-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Correo -->
+                            <div>
+                                <label for="correo" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Correo electrónico <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="email"
+                                    id="correo"
+                                    name="correo"
+                                    required
+                                    aria-describedby="correo-error"
+                                    aria-invalid="false"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="tu@email.com"
+                                >
+                                <div id="correo-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div>
+                                <label for="telefono" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Teléfono <span class="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="tel"
+                                    id="telefono"
+                                    name="telefono"
+                                    required
+                                    aria-describedby="telefono-error"
+                                    aria-invalid="false"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="+52 55 1234 5678"
+                                >
+                                <div id="telefono-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Preferencia de contacto -->
+                            <div>
+                                <label for="contacto-preferencia" class="block text-sm font-medium text-gray-700 mb-2">
+                                    ¿Cómo prefieres que te contactemos? <span class="text-red-500">*</span>
+                                </label>
+                                <select
+                                    id="contacto-preferencia"
+                                    name="contacto-preferencia"
+                                    required
+                                    aria-describedby="contacto-preferencia-error"
+                                    aria-invalid="false"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                >
+                                    <option value="">Seleccionar opción</option>
+                                    <option value="telefono">Teléfono</option>
+                                    <option value="correo">Correo electrónico</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                </select>
+                                <div id="contacto-preferencia-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Información del servicio -->
+                    <fieldset class="mb-8">
+                        <legend class="text-2xl font-heading font-bold text-gray-900 mb-6">
+                            Información del Servicio
+                        </legend>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Marca -->
+                            <div>
+                                <label for="marca" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Marca <span class="text-red-500">*</span>
+                                </label>
+                                <select
+                                    id="marca"
+                                    name="marca"
+                                    required
+                                    aria-describedby="marca-error"
+                                    aria-invalid="false"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                >
+                                    <option value="">Seleccionar marca</option>
+                                    <option value="whitebox">The White Box</option>
+                                    <option value="lavamas">LavaMas</option>
+                                </select>
+                                <div id="marca-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Sucursal -->
+                            <div>
+                                <label for="sucursal" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Sucursal preferida <span class="text-red-500">*</span>
+                                </label>
+                                <select
+                                    id="sucursal"
+                                    name="sucursal"
+                                    required
+                                    aria-describedby="sucursal-error"
+                                    aria-invalid="false"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                >
+                                    <option value="">Seleccionar sucursal</option>
+                                    <option value="centro">Centro</option>
+                                    <option value="polanco">Polanco</option>
+                                    <option value="santa-fe">Santa Fe</option>
+                                    <option value="roma">Roma</option>
+                                    <option value="condesa">Condesa</option>
+                                    <option value="del-valle">Del Valle</option>
+                                    <option value="narvarte">Narvarte</option>
+                                    <option value="coyoacan">Coyoacán</option>
+                                    <option value="tlalpan">Tlalpan</option>
+                                    <option value="lindavista">Lindavista</option>
+                                </select>
+                                <div id="sucursal-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Servicio -->
+                            <div class="md:col-span-2">
+                                <label for="servicio" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Tipo de servicio <span class="text-red-500">*</span>
+                                </label>
+                                <select
+                                    id="servicio"
+                                    name="servicio"
+                                    required
+                                    aria-describedby="servicio-error"
+                                    aria-invalid="false"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                >
+                                    <option value="">Seleccionar servicio</option>
+                                    <option value="lavado-seco">Lavado en Seco</option>
+                                    <option value="planchado">Planchado</option>
+                                    <option value="cuidado-especial">Cuidado Especial</option>
+                                    <option value="servicio-express">Servicio Express</option>
+                                    <option value="servicio-integral">Servicio Integral</option>
+                                </select>
+                                <div id="servicio-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Detalles adicionales -->
+                    <fieldset class="mb-8">
+                        <legend class="text-2xl font-heading font-bold text-gray-900 mb-6">
+                            Detalles Adicionales
+                        </legend>
+
+                        <!-- Mensaje -->
+                        <div class="mb-6">
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-2">
+                                Descripción del servicio requerido
+                            </label>
+                            <textarea
+                                id="mensaje"
+                                name="mensaje"
+                                rows="4"
+                                aria-describedby="mensaje-error"
+                                aria-invalid="false"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                placeholder="Describe tus necesidades específicas, cantidad de prendas, tipo de tela, urgencia, etc."
+                            ></textarea>
+                            <div id="mensaje-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <!-- Archivo opcional -->
+                        <div class="mb-6">
+                            <label for="archivo" class="block text-sm font-medium text-gray-700 mb-2">
+                                Foto de referencia (opcional)
+                            </label>
+                            <input
+                                type="file"
+                                id="archivo"
+                                name="archivo"
+                                accept="image/*"
+                                aria-describedby="archivo-help"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                            >
+                            <div id="archivo-help" class="mt-2 text-sm text-gray-500">
+                                Puedes subir una foto de las prendas para una mejor evaluación (máximo 5MB)
+                            </div>
+                            <div id="archivo-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Consentimiento de privacidad -->
+                    <div class="mb-8">
+                        <div class="flex items-start">
+                            <div class="flex items-center h-5">
+                                <input
+                                    id="privacidad"
+                                    name="privacidad"
+                                    type="checkbox"
+                                    required
+                                    aria-describedby="privacidad-error"
+                                    aria-invalid="false"
+                                    class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                >
+                            </div>
+                            <div class="ml-3">
+                                <label for="privacidad" class="text-sm text-gray-700">
+                                    Acepto la <a href="#" class="text-blue-600 hover:text-blue-800 underline">Política de Privacidad</a> y el tratamiento de mis datos personales <span class="text-red-500">*</span>
+                                </label>
+                                <div id="privacidad-error" class="error-message" role="alert" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mensajes de estado -->
+                    <div id="form-status" class="mb-6" role="status" aria-live="polite"></div>
+
+                    <!-- Botón de envío -->
+                    <div class="text-center">
+                        <button
+                            type="submit"
+                            id="submit-button"
+                            class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            <span id="submit-text">Enviar cotización</span>
+                            <svg id="submit-spinner" class="ml-2 -mr-1 w-5 h-5 animate-spin hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                        
+                        <!-- Botón para limpar parámetros (solo visible si hay parámetros) -->
+                        <div id="clear-params-container" class="mt-4 hidden">
+                            <button
+                                type="button"
+                                id="clear-params"
+                                class="text-sm text-gray-500 hover:text-gray-700 underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                            >
+                                Limpiar selección previa
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <div id="footer-container"></div>
+
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/components.js"></script>
+    <script type="module" src="assets/js/forms.js"></script>
+    <script type="module" src="assets/js/deeplinks.js"></script>
+    <script type="module" src="assets/js/cta-links.js"></script>
+    <script type="module" src="assets/js/performance.js"></script>
+    <script type="module" src="assets/js/contact-animations.js"></script>
+</body>
+</html>

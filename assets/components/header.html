@@ -1,0 +1,54 @@
+<!-- Header Component -->
+<header class="bg-white shadow-sm border-b border-gray-200 fixed top-0 left-0 right-0 z-50" role="navigation" aria-label="Navegación principal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex-shrink-0">
+                <a href="/" class="flex items-center space-x-2" aria-label="Ir al inicio">
+                    <div class="w-8 h-8 bg-gray-900 rounded flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">WB</span>
+                    </div>
+                    <span class="font-heading font-semibold text-xl text-gray-900">The White Box</span>
+                    <span class="text-gray-400 mx-2">|</span>
+                    <span class="font-heading font-semibold text-xl text-blue-600">LavaMas</span>
+                </a>
+            </div>
+
+            <!-- Menú desktop -->
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-8">
+                    <a href="/" class="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors" aria-current="page">Inicio</a>
+                    <a href="servicios.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Servicios</a>
+                    <a href="ubicacion.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Ubicación</a>
+                    <a href="contacto.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors">Contacto</a>
+                    <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors focus-visible" id="factura-linea-btn">
+                        Factura en Línea
+                    </a>
+                </div>
+            </div>
+
+            <!-- Botón móvil -->
+            <div class="md:hidden">
+                <button type="button" class="mobile-menu-button bg-gray-50 p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="sr-only">Abrir menú principal</span>
+                    <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="md:hidden mobile-menu hidden" id="mobile-menu">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-200">
+            <a href="/" class="text-gray-900 block px-3 py-2 text-base font-medium" aria-current="page">Inicio</a>
+            <a href="servicios.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Servicios</a>
+            <a href="ubicacion.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Ubicación</a>
+            <a href="contacto.html" class="text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium">Contacto</a>
+            <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white block px-3 py-2 text-base font-medium rounded-md" id="factura-linea-btn-mobile">
+                Factura en Línea
+            </a>
+        </div>
+    </div>
+</header>
